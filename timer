@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: transparent;
+    font-family: Arial, sans-serif;
+  }
+  #timer {
+    font-size: 180px;
+    font-weight: bold;
+    color: #4A4A4A;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<div id="timer">01:00</div>
+
+<script>
+  let time = 60;
+  const timer = document.getElementById("timer");
+
+  const interval = setInterval(() => {
+    let m = Math.floor(time / 60);
+    let s = time % 60;
+
+    timer.textContent =
+      String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+
+    if (time <= 0) {
+      clearInterval(interval);
+      timer.textContent = "⏱️";
+    }
+    time--;
+  }, 1000);
+</script>
+
+</body>
+</html>
